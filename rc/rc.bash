@@ -38,6 +38,13 @@ export HELM_DIFF_COLOR HELM_DIFF_OUTPUT HELM_DIFF_USE_UPGRADE_DRY_RUN
 TF_PLUGIN_CACHE_DIR="$HOME/.terraform.d/plugin-cache"
 export TF_PLUGIN_CACHE_DIR
 
+# HashiCorp release signing keys leaked on 2026-12-05, so a new provider
+# release can carry a valid signature and still be malicious. Make every
+# `terraform init` refuse to change .terraform.lock.hcl; for an upgrade you
+# mean, run it with TF_CLI_ARGS_init= (empty) after checking the release.
+TF_CLI_ARGS_init="-lockfile=readonly"
+export TF_CLI_ARGS_init
+
 # Fish-style history: very large size + erasedups means re-used commands
 # lose their old entry and move to the end (LRU-like), nothing drops by age.
 HISTSIZE=100000
